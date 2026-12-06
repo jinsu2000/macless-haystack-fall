@@ -14,6 +14,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import requests
 
 import mh_config
+from fall_monitor import start_fall_monitor
 from register import apple_cryptography, pypush_gsa_icloud
 
 logger = logging.getLogger()
@@ -143,8 +144,9 @@ def getAuth(regenerate=False, second_factor='sms'):
         with open(mh_config.getConfigFile(), "r") as f:
             j = json.load(f)
     else:
-        mobileme = pypush_gsa_icloud.icloud_login_mobileme(username=mh_config.USER, password=mh_config.PASS)
-        logger.debug('Mobileme result: ' + mobileme)
+        mobileme = pypush_gsa_icloud.icloud_login_mobileme(
+            username=mh_config.getUser(), password=mh_config.getPass())
+        logger.debug('Mobileme result: %s', mobileme)
         j = {'dsid': mobileme['dsid'], 'searchPartyToken': mobileme['delegates']
              ['com.apple.mobileme']['service-data']['tokens']['searchPartyToken']}
         with open(mh_config.getConfigFile(), "w") as f:
@@ -175,6 +177,8 @@ if __name__ == "__main__":
     if not os.path.exists(mh_config.getConfigFile()):
         logging.info(f'No auth-token found.')
         apple_cryptography.registerDevice()
+
+    start_fall_monitor()
 
     Handler = ServerHandler
 

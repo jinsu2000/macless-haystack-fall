@@ -67,7 +67,10 @@ parser.add_argument(
 
 args = parser.parse_args()
 
-MAX_KEYS = 1
+# Two keys are needed by the fall-detection firmware: index 0 is reserved for
+# the fall event, index 1 is the normal rotating key. The hidden flag still
+# unlocks the larger key count.
+MAX_KEYS = 2
 
 if (args.thisisnotforstalking == 'i_agree'):
     MAX_KEYS = 50

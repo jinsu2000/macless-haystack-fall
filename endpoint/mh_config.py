@@ -60,6 +60,26 @@ def getEndpointPass():
     return config.get('Settings', 'endpoint_pass', fallback=None)
 
 
+def getFallEnabled():
+    value = config.get('Settings', 'fall_enabled', fallback='false')
+    return value.strip().lower() in ('1', 'true', 'yes', 'on')
+
+
+def getFallPrivateKey():
+    return config.get('Settings', 'fall_private_key', fallback='')
+
+
+def getFallPollInterval():
+    try:
+        return int(config.get('Settings', 'fall_poll_interval', fallback='60'))
+    except ValueError:
+        return 60
+
+
+def getFallPushUrl():
+    return config.get('Settings', 'fall_push_url', fallback='')
+
+
 def getLogLevel():
     logLevel = config.get('Settings', 'loglevel', fallback='INFO')
     return logging.getLevelName(logLevel)
